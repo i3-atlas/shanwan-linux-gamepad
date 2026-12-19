@@ -1,0 +1,32 @@
+# Exemplo de mapeamento. Gere o seu com:  twin-gamepad map -o mapping.toml
+# Índices de botão = número do botão HID (1..15), ver 'twin-gamepad monitor'.
+# ATENÇÃO: os valores abaixo são ilustrativos, não foram medidos no controle real.
+
+base = "kernel"       # perfil de partida: kernel | standard
+hat = "axes"          # "axes" -> ABS_HAT0X/Y ; "buttons" -> BTN_DPAD_*
+deadzone = 4          # unidades brutas em torno do centro tratadas como centro
+
+[buttons]
+1 = "BTN_NORTH"
+2 = "BTN_EAST"
+3 = "BTN_SOUTH"
+4 = "BTN_WEST"
+5 = "BTN_TL2"
+6 = "BTN_TR2"
+7 = "BTN_TL"
+8 = "BTN_TR"
+9 = "BTN_SELECT"
+10 = "BTN_START"
+11 = "BTN_THUMBL"
+12 = "BTN_THUMBR"
+13 = "BTN_MODE"
+14 = "BTN_TRIGGER_HAPPY1"
+15 = "BTN_TRIGGER_HAPPY2"
+
+[axes]
+X = "ABS_X"
+Y = "ABS_Y"
+Z = { code = "ABS_RX", invert = false }
+Rz = { code = "ABS_RY", invert = false }
+Brake = "none"
+Accelerator = "none"

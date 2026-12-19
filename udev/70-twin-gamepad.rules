@@ -1,0 +1,15 @@
+# twin-gamepad-linux - ShanWan Twin receiver, USB 20bc:5500
+# Access for the dedicated "twin-gamepad" group only. Remove this file to revert.
+
+ACTION=="remove", GOTO="twin_gamepad_end"
+
+# Raw HID reports of this receiver (all its interfaces)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="20bc", ATTRS{idProduct}=="5500", GROUP="twin-gamepad", MODE="0660"
+
+# Virtual device creation
+KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="twin-gamepad", MODE="0660", OPTIONS+="static_node=uinput"
+
+# Start the driver when the receiver is plugged in
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="20bc", ATTR{idProduct}=="5500", TAG+="systemd", ENV{SYSTEMD_WANTS}+="twin-gamepad.service"
+
+LABEL="twin_gamepad_end"

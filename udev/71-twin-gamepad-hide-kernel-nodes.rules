@@ -1,0 +1,12 @@
+# twin-gamepad-linux (optional) - hide the kernel's own input nodes of the
+# 20bc:5500 receiver from games/Steam, so only the virtual pads are seen.
+#
+# Nothing is unbound or blacklisted: hid_betopff keeps driving the device and
+# hidraw keeps working. The nodes just stop being classified as joysticks and
+# lose the "uaccess" tag that gives the logged-in user access.
+# Must sort after 70-uaccess.rules and before 73-seat-late.rules.
+# Remove this file (and run: udevadm control --reload; udevadm trigger) to revert.
+
+ACTION=="remove", GOTO="twin_gamepad_hide_end"
+SUBSYSTEM=="input", KERNEL=="event*|js*", ATTRS{idVendor}=="20bc", ATTRS{idProduct}=="5500", ENV{ID_INPUT_JOYSTICK}="", ENV{ID_INPUT}="", TAG-="uaccess", MODE="0600"
+LABEL="twin_gamepad_hide_end"

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twin-gamepad-linux"
+version = "0.1.0"
+description = "Userspace driver (hidraw -> uinput) for the ShanWan Twin gamepad receiver, USB 20bc:5500"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []  # stdlib only
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+twin-gamepad = "twin_gamepad.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

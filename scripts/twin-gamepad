@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run the tools straight from the source tree (no installation needed).
+# Example: sudo ./scripts/twin-gamepad diagnose
+here=$(cd "$(dirname "$0")/.." && pwd)
+PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}" PYTHONDONTWRITEBYTECODE=1 exec python3 -m twin_gamepad "$@"
